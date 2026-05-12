@@ -97,3 +97,44 @@ struct BasicAuthParseTests {
         #expect(creds.username == "Aladdin")
     }
 }
+
+@Suite("BasicAuth.serialize")
+struct BasicAuthSerializeTests {
+    @Test("RFC 7617 example: Aladdin / open sesame → 'Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ=='")
+    func rfcExample() throws {
+        let header = try BasicAuth.serialize(username: "Aladdin", password: "open sesame")
+        #expect(header == "Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==")
+    }
+
+    @Test("empty password round-trips")
+    func emptyPassword() throws {
+        let header = try BasicAuth.serialize(username: "user", password: "")
+        #expect(header == "Basic dXNlcjo=")
+        let creds = try BasicAuth.parse(header)
+        #expect(creds.username == "user")
+        #expect(creds.password == "")
+    }
+
+    @Test("UTF-8 credentials round-trip")
+    func utf8RoundTrip() throws {
+        let header = try BasicAuth.serialize(username: "résumé", password: "naïve")
+        let creds = try BasicAuth.parse(header)
+        #expect(creds.username == "résumé")
+        #expect(creds.password == "naïve")
+    }
+
+    @Test("password containing colon round-trips")
+    func passwordColon() throws {
+        let header = try BasicAuth.serialize(username: "user", password: "pa:ss")
+        let creds = try BasicAuth.parse(header)
+        #expect(creds.username == "user")
+        #expect(creds.password == "pa:ss")
+    }
+
+    @Test("rejects username containing ':'")
+    func colonInUsername() {
+        #expect(throws: BasicAuthError.colonInUsername) {
+            try BasicAuth.serialize(username: "us:er", password: "pass")
+        }
+    }
+}

@@ -74,6 +74,25 @@ public enum BasicAuth: Sendable {
         return (username, password)
     }
 
+    /// Build an `Authorization: Basic <base64(user:pass)>` header value.
+    /// Throws ``BasicAuthError/colonInUsername`` if `username` contains `:`
+    /// (RFC 7617 § 2 requires the first `:` to be the separator).
+    public static func serialize(
+        username: String,
+        password: String
+    ) throws(BasicAuthError) -> String {
+        for scalar in username.unicodeScalars where scalar == ":" {
+            throw .colonInUsername
+        }
+        var combined: [UInt8] = []
+        combined.reserveCapacity(username.utf8.count + 1 + password.utf8.count)
+        combined.append(contentsOf: username.utf8)
+        combined.append(0x3A)  // ':'
+        combined.append(contentsOf: password.utf8)
+        let encoded = Base64.encode(combined)
+        return "Basic " + encoded
+    }
+
     /// Strict UTF-8 decode that returns nil if any bytes are not valid UTF-8.
     /// (Cannot use `String(validating:as:)` — macOS 15+ only.)
     private static func decodeUTF8Strict(_ bytes: [UInt8]) -> String? {
