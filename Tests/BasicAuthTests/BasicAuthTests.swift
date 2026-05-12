@@ -3,11 +3,15 @@
 import Testing
 @testable import BasicAuth
 
-@Suite("BasicAuth")
-struct BasicAuthTests {
-    @Test("replace me with the first real test")
-    func placeholder() {
-        // Initial scaffold test. Replace with real coverage as you implement.
-        #expect(true)
+@Suite("BasicAuthError")
+struct BasicAuthErrorTests {
+    @Test("error cases compile-check (no breaking surface)")
+    func cases() {
+        let e: BasicAuthError = .invalidBase64
+        switch e {
+        case .invalidScheme, .invalidBase64, .missingSeparator, .invalidUTF8,
+             .colonInUsername:
+            #expect(true)
+        }
     }
 }
