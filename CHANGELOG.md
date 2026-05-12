@@ -5,7 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-05-12
 
 ### Added
-- Initial scaffold.
+- `BasicAuth.parse(_ headerValue: String) throws(BasicAuthError) -> (username: String, password: String)` — RFC 7617 Basic Authentication header parser. Case-insensitive scheme; whitespace tolerant; rejects malformed Base64 / missing separator / non-UTF-8 payloads.
+- `BasicAuth.serialize(username:password:) throws(BasicAuthError) -> String` — header serializer. Rejects usernames containing `:` per § 2.
+- `BasicAuthError` typed-throws enum (5 cases: `invalidScheme`, `invalidBase64`, `missingSeparator`, `invalidUTF8`, `colonInUsername`).
+- 17 tests across 3 suites covering the RFC 7617 worked example (Aladdin / open sesame), case-insensitive scheme parsing, UTF-8 round-trips, password-with-colon, empty-password, and all error paths.
+
+### Dependencies
+- `swift-base64` 0.1.0 — Base64 codec.
+
+### Limitations (out of scope for v0.1)
+- `WWW-Authenticate: Basic` challenge parsing.
+- Credential storage.
+- Transport security (HTTPS) guidance.
