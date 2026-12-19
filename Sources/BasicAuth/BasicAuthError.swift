@@ -2,6 +2,9 @@
 // Copyright (c) 2026 The bare-swift Project Authors.
 
 /// Errors thrown by ``BasicAuth/parse(_:)`` and ``BasicAuth/serialize(username:password:)``.
+///
+/// This enum is not frozen: a later minor release may add cases. Include a
+/// `default:` case when you `switch` over it.
 public enum BasicAuthError: Error, Equatable, Sendable {
     /// Header value did not begin with the case-insensitive `Basic ` scheme.
     case invalidScheme
