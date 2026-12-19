@@ -7,7 +7,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 ## Install
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-basic-auth.git", from: "0.1.0")
+.package(url: "https://github.com/bare-swift/swift-basic-auth.git", from: "1.0.0")
 ```
 
 Then depend on the `BasicAuth` product:
@@ -47,9 +47,9 @@ let header = try BasicAuth.serialize(username: "Aladdin", password: "open sesame
 - UTF-8 username and password are supported.
 - Usernames containing `:` are rejected on serialize per RFC 7617 § 2.
 
-## Out of scope for v0.1
+## Out of scope
 
-- `WWW-Authenticate: Basic realm="..."` challenge parsing. Add in v0.2 if adopter demand surfaces.
+- `WWW-Authenticate: Basic realm="..."` challenge parsing. It could be added in a later minor release if adopters ask for it.
 - Credential storage / keychain integration.
 - Transport security guidance (RFC 7617 § 4 strongly recommends HTTPS — that's a transport-layer concern).
 
